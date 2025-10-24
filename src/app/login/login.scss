@@ -1,0 +1,38 @@
+.contenedorLogin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; // Centra vertical y horizontalmente en toda la pantalla
+}
+
+.example-card {
+  max-width: 400px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.dev/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+.example-container mat-form-field + mat-form-field {
+  display: initial;
+  margin-left: 8px;
+}
+
+.example-right-align {
+  text-align: right;
+}
+
+input.example-right-align::-webkit-outer-spin-button,
+input.example-right-align::-webkit-inner-spin-button {
+  display: none;
+}
+
+input.example-right-align {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.mat-mdc-form-field {
+    display: initial !important;
+}

@@ -1,0 +1,44 @@
+<div class="contenedorLogin">
+  <mat-card class="example-card" appearance="outlined">
+    <mat-card-header>
+      <div mat-card-avatar class="example-header-image"></div>
+      <mat-card-title>¡Bienvenido!</mat-card-title>
+      <mat-card-subtitle>Ingresa</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="example-form" [formGroup]="loginForm">
+        <mat-form-field class="example-full-width">
+          <mat-label>Email</mat-label>
+          <input type="email" matInput formControlName="email" placeholder="Ej. pat@example.com" />
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Contraseña</mat-label>
+          <input formControlName="pass" matInput [type]="hide() ? 'password' : 'text'" />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="clickEvent($event)"
+            [attr.aria-label]="'Mostrar contraseña'"
+            [attr.aria-pressed]="!hide()"
+            type="button"
+          >
+            <mat-icon>{{ hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+      </form>
+
+      <!-- Separador -->
+      <div style="text-align: center; margin: 16px 0; font-weight: 500;">O</div>
+
+      <!-- Botón de Google centrado -->
+      <div id="google-signin-button" style="display: flex; justify-content: center;"></div>
+    </mat-card-content>
+
+    <mat-card-actions style="justify-content: space-between;">
+      <button mat-button>Registrarme</button>
+      <button mat-raised-button color="primary" [disabled]="!loginForm.valid">Ingresar</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,51 @@
+<div class="crear-producto-modal-container">
+    <form [formGroup]="productoForm" class="example-form">
+        <mat-form-field class="example-full-width">
+            <mat-label>Nombre</mat-label>
+            <input matInput placeholder="Mi Producto" formControlName="nombre">
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Descripcion</mat-label>
+            <textarea matInput placeholder="..." formControlName="descripcion"></textarea>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Categoria</mat-label>
+            <mat-select formControlName="categoria">
+                @for (food of foods; track food) {
+                <mat-option [value]="food.value">{{food.viewValue}}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Precio</mat-label>
+            <span matTextPrefix>CLP $&nbsp;</span>
+            <input type="number" formControlName="precio" matInput placeholder="0" min="0" (keydown)="validarNumerico($event)">
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+            <mat-label>Stock</mat-label>
+            <input type="number" matInput formControlName="stock" placeholder="0" min="0" (keydown)="validarNumerico($event)">
+        </mat-form-field>
+
+        <div class="file-upload">
+            <button mat-raised-button color="primary" (click)="fileInput.click()">
+                <mat-icon>upload</mat-icon>
+                Cargar Imagen del Producto
+            </button>
+            <input #fileInput type="file" hidden (change)="onFileSelected($event)" accept="image/*">
+
+            <div *ngIf="selectedFile" style="margin-top: 10px;">
+                Imagen seleccionada: <strong>{{ selectedFile?.name }}</strong>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button mat-raised-button color="warn" (click)="cerrarModal()">Cancelar</button>
+            <button mat-raised-button color="primary" (click)="crearProducto()">Crear Producto</button>
+        </div>
+
+    </form>
+</div>

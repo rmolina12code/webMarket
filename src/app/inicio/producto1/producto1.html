@@ -1,0 +1,35 @@
+<div class="productos-grid" *ngIf="!loading">
+  <div *ngFor="let producto of productos">
+    <mat-card class="example-card" appearance="outlined">
+      <mat-card-header>
+        <div mat-card-avatar>
+          <mat-icon>local_mall</mat-icon>          
+        </div>
+        <mat-card-title>{{ producto.nombre }}</mat-card-title>
+        <!--<mat-card-subtitle>{{ producto.descripcion }}</mat-card-subtitle>-->
+      </mat-card-header>
+      <img mat-card-image [src]="producto.imgbase64 ? producto.imgbase64 : '../../../assets/sinProducto.png'" 
+            (error)="onImageError($event)" alt="Photo">
+      <mat-card-content>
+        <p class="text-descripcion">
+          Hoallasasad
+        </p>
+        <p>
+          <span class="span-precio">{{ producto.precio | currency:'$ ':'symbol':'1.0-0' }}</span>
+        </p>
+      </mat-card-content>
+      <!--<mat-card-actions>
+        <button matButton>LIKE</button>
+        <button matButton>SHARE</button>
+      </mat-card-actions>-->
+    </mat-card>
+  </div>
+</div>
+
+<div *ngIf="productos.length === 0 && !loading" style="text-align:center; margin-top:40px;">
+  <p>No hay productos disponibles 😢</p>
+</div>
+
+<div *ngIf="loading">
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>

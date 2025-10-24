@@ -1,0 +1,32 @@
+.example-card {
+  max-width: 220px;
+  flex: 1 1 220px;
+}
+
+.productos-grid {
+  padding-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center; // Centra el contenido horizontalmente
+}
+
+.span-precio {
+  margin-top: 2px;
+  text-align: center;
+  display: inline-block;
+  width: 190px;
+  border-radius: 16px;
+  border: solid 2px #6cdb8b;
+  font-weight: bold;
+  color: black; // Color azul similar al de los enlaces activos
+}
+
+.text-descripcion {
+  margin-top: 12px;
+}
+
+img {
+  max-height: 160px;
+  object-fit: contain;
+}

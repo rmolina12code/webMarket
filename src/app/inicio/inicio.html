@@ -1,0 +1,36 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle sidenav">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>WebMarket </span> <mat-icon style="color: blue;">local_mall</mat-icon>
+  <span class="example-spacer"></span>
+  <button mat-icon-button class="favorite-icon" aria-label="Favorite">
+    <mat-icon>favorite</mat-icon>
+  </button>
+  <button mat-icon-button aria-label="Share">
+    <mat-icon>share</mat-icon>
+  </button>
+  <button mat-icon-button aria-label="Account">
+    <mat-icon>account_box</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="example-container">
+  <mat-sidenav #sidenav mode="side" opened class="example-sidenav"
+               [fixedInViewport]="options.value.fixed" [fixedTopGap]="options.value.top"
+               [fixedBottomGap]="options.value.bottom" 
+               [style.width.px]="200">
+    <mat-nav-list class="nav-list">
+        <a mat-list-item [routerLink]="['/inicio']" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }"> <mat-icon>home</mat-icon> Inicio</a>
+        <a mat-list-item [routerLink]="['/inicio/producto1']" routerLinkActive="active-link"> <mat-icon>store</mat-icon> Productos</a>
+        <a mat-list-item [routerLink]="['/inicio/carrito']" routerLinkActive="active-link"> <mat-icon>shopping_cart</mat-icon> Carrito</a>
+        <a mat-list-item [routerLink]="['/inicio/admin']" routerLinkActive="active-link"> <mat-icon>supervisor_account</mat-icon> Administrador</a>
+        <a mat-list-item [routerLink]="['/login']"> <mat-icon>logout</mat-icon> Cerrar sesión</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content [formGroup]="options">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+

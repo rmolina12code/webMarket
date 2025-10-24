@@ -1,0 +1,18 @@
+#carouselExampleAutoplaying {
+  width: 75vw;
+  max-width: 100vw;
+  height: 50vh; // Solo la mitad superior
+  max-height: 50vh;
+  margin: 0 auto; // Centra horizontalmente
+  display: flex;
+  align-items: flex-start; // Arriba
+  justify-content: center;
+}
+
+#carouselExampleAutoplaying .carousel-inner,
+#carouselExampleAutoplaying .carousel-item,
+#carouselExampleAutoplaying img {
+  width: 75vw;
+  height: 50vh;
+  object-fit: cover;
+}

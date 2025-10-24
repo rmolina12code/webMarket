@@ -1,0 +1,46 @@
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.example-container {
+  position: relative;
+  height: 100%;
+  margin-top: 0; // Elimina el margen superior
+  background: #eee;
+}
+
+mat-toolbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  top: 0;
+}
+
+mat-sidenav-content {
+  padding-top: 64px; // Espacio para la toolbar
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 24px;
+}
+
+.nav-list {
+  margin-top: 64px; // Espacio para la toolbar
+}
+
+.nav-list a.mat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-list mat-icon {
+  font-size: 22px;
+  vertical-align: middle;
+}
+
+.active-link {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-weight: bold;
+}

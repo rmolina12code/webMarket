@@ -1,0 +1,19 @@
+.crear-producto-modal-container {
+  padding: 24px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between; /* uno a la izquierda, otro a la derecha */
+  margin-top: 25px;              /* margen superior */
+}
+
+.example-form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.example-full-width {
+  width: 100%;
+}
